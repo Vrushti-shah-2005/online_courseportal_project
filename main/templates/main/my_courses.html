@@ -1,0 +1,21 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<h1>My Courses</h1>
+
+{% for enroll in enrollments %}
+<div style="background:white; padding:15px; margin-bottom:15px; display:flex; align-items:flex-start; gap:15px;">
+    {% if enroll.course.image %}
+        <img src="{{ enroll.course.image.url }}" alt="{{ enroll.course.title }}" style="width:150px; height:100px; object-fit:cover; border-radius:5px;">
+    {% endif %}
+    <div>
+        <h3>{{ enroll.course.title }}</h3>
+        <p>{{ enroll.course.description }}</p>
+        <p>Enrolled On: {{ enroll.enrolled_on }}</p>
+    </div>
+</div>
+{% empty %}
+<p>No courses enrolled yet.</p>
+{% endfor %}
+
+{% endblock %}

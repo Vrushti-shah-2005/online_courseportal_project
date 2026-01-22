@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Course Portal</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">CoursePortal</div>
+    <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/courses/">Courses</a></li>
+    <li><a href="/contact/">Contact</a></li>
+
+  {% if user.is_authenticated %}
+    <li><a href="/my-courses/">My Courses</a></li>
+    <li><a href="/logout/">Logout</a></li>
+    {% else %}
+    <li><a href="/login/">Login</a></li>
+    {% endif %}
+
+</ul>
+
+</nav>
+
+<div class="content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer class="footer">
+    <!-- Animated Shapes -->
+    <div class="footer-shapes">
+        <span class="shape shape1"></span>
+        <span class="shape shape2"></span>
+        <span class="shape shape3"></span>
+    </div>
+
+    <div class="footer-container">
+        <!-- About Section -->
+        <div class="footer-section about">
+            <h3>CoursePortal</h3>
+            <p>Learn anytime, anywhere. </p>
+                <p>Join thousands of learners and explore your potential.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/courses/">Courses</a></li>
+                <li><a href="/about/">About Us</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Newsletter & Social Media -->
+        <div class="footer-section newsletter">
+            <h3>Subscribe</h3>
+            <p>Get updates about new courses directly in your inbox.</p>
+            <form action="#" method="post" class="newsletter-form">
+                <input type="email" name="email" placeholder="Your Email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+
+            <div class="social-icons">
+                <a href="#" class="social-facebook"><img src="{% static 'main/images/f1.png' %}" alt="Facebook"></a>
+                <a href="#" class="social-twitter"><img src="{% static 'main/images/t1.png' %}" alt="Twitter"></a>
+                <a href="#" class="social-instagram"><img src="{% static 'main/images/i1.avif' %}" alt="Instagram"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; {{ year }} CoursePortal. All rights reserved.
+    </div>
+</footer>
+
+
+</body>
+</html>

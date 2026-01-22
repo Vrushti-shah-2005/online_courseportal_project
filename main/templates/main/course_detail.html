@@ -1,0 +1,24 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<div style="display:flex; gap:30px;">
+    <img src="{{ course.image.url }}" width="350">
+
+    <div>
+        <h1>{{ course.title }}</h1>
+        <p>{{ course.description }}</p>
+        <h3>Price: ₹{{ course.price }}</h3>
+        <p>Duration: {{ course.duration }}</p>
+
+       {% if user.is_authenticated %}
+        <a href="/enroll/{{ course.id }}/">
+        <button>Enroll Now</button>
+        </a>
+        {% else %}
+        <a href="/login/">
+        <button>Login to Enroll</button>
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

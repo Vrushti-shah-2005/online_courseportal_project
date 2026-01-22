@@ -1,0 +1,80 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="dashboard-container">
+
+ <div class="banner-wrapper">
+    <img src="{% static 'main/images/p2.png' %}" alt="Online Course Banner">
+</div>
+
+  <!-- HERO SECTION -->
+  <div class="dashboard-hero">
+    <h1>
+      Welcome, <span>{{ user.username }}</span> 👋
+    </h1>
+    <p>Manage your courses and learning progress easily</p>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-label">
+        Learning Progress <span>65%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- STATS CARDS -->
+  <div class="card-container">
+
+    <div class="dashboard-card">
+      <div class="card-icon blue">
+        <i class="fa-solid fa-book"></i>
+      </div>
+      <h3>Total Courses</h3>
+      <p class="card-number">{{ total_courses }}</p>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="card-icon green">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <h3>My Enrollments</h3>
+      <p class="card-number">{{ my_enrollments }}</p>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="card-icon purple">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3>Completed</h3>
+      <p class="card-number">{{ completed_count }}</p>
+    </div>
+
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <!-- <div class="dashboard-actions">
+    <a href="{% url 'my_courses' %}" class="btn-primary">Continue Learning</a>
+    <a href="{% url 'courses' %}" class="btn-outline">Browse Courses</a>
+  </div> -->
+
+  <div class="dashboard-buttons">
+  <a href="{% url 'my_courses' %}" class="btn-primary">
+    <i class="fa-solid fa-play"></i>
+    Continue Learning
+  </a>
+
+  <a href="{% url 'courses' %}" class="btn-secondary">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Browse Courses
+  </a>
+</div>
+
+</div>
+
+{% endblock %}
