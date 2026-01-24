@@ -1,7 +1,0 @@
-services:
-  - type: web
-    name: django-app
-    env: python
-    buildCommand: "./build.sh"
-    startCommand: "gunicorn courseportal.wsgi:application"
-    plan: free
