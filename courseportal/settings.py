@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-8ox44&vf=^+fe(&&t$&^=&uzxnm@b7%p!t@u3jw+bn-!l3)+@i
 DEBUG = False
 
 # Add your PythonAnywhere domain(s) here, e.g. 'yourusername.pythonanywhere.com'
-ALLOWED_HOSTS = ['yourusername.pythonanywhere.com', 'www.yourusername.pythonanywhere.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['vrushti.pythonanywhere.com', 'https://vrushti.pythonanywhere.com/', 'localhost', '127.0.0.1']
 
 
 # Application definition
