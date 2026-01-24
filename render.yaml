@@ -3,5 +3,5 @@ services:
     name: django-app
     env: python
     buildCommand: "./build.sh"
-    startCommand: "gunicorn online_course_portal.wsgi:application"
+    startCommand: "gunicorn courseportal.wsgi:application"
     plan: free
